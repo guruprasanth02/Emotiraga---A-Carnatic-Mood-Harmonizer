@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Music Generation - EmotiRaga{% endblock %}
+
+{% block content %}
+<style>
+    /* Removed range slider styles */
+    .card-about { background-color: #f8f9fa; }
+</style>
+
+<div class="container mt-4">
+    <h1 class="mb-4">Music Generation</h1>
+
+    <div class="row">
+        <div class="col-md-7">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">Generate Audio Composition</h5>
+                </div>
+                <div class="card-body">
+                    <form action="{{ url_for('music.generate') }}" method="post">
+                        <div class="mb-3">
+                            <label for="raga" class="form-label">Select Raga</label>
+                            <select class="form-select" id="raga" name="raga" required>
+                                <option value="" disabled {% if not preselected_raga %}selected{% endif %}>Choose a raga...</option>
+                                {% for raga_name in ragas %}
+                                <option value="{{ raga_name }}" {% if raga_name == preselected_raga %}selected{% endif %}>{{ raga_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Duration Slider Removed -->
+                        <!-- Tempo Slider Removed -->
+
+                        <button type="submit" class="btn btn-primary mt-3">Generate Music</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+             <div class="card mb-4 card-about">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">About Music Generation</h5>
+                </div>
+                <div class="card-body">
+                    <p>EmotiRaga generates Carnatic-style music based on the selected raga by combining pre-recorded chord sounds.</p> <!-- Updated text -->
+                    <p>The generation process follows these steps:</p>
+                    <ol>
+                        <li>Analyze the raga's scale.</li>
+                        <li>Generate a chord progression.</li>
+                        <li>Stitch corresponding audio files together.</li>
+                        <li>Export as a playable audio file.</li>
+                    </ol>
+                     <p><small class="text-muted">Note: Tempo and duration are fixed based on the audio files used.</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

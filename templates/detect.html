@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+
+{% block title %}Emotion Detection{% endblock %}
+
+{% block content %}
+<style>
+    /* Specific styles for detect page, inherit general card style from base */
+    .emoji-grid, .color-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .emoji-btn, .color-btn {
+        background: #fff; border: 1px solid #dee2e6; border-radius: 0.5rem;
+        transition: all 0.2s ease-in-out; font-size: 1.75rem; width: 60px; height: 60px;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .color-btn { width: 48px; height: 48px; }
+    .emoji-btn:hover, .color-btn:hover { transform: translateY(-3px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .emoji-btn.selected, .color-btn.selected { border-color: #0d6efd; box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25); }
+    #textInput { min-height: 100px; }
+    #imagePreview img { max-height: 200px; border-radius: 0.25rem; }
+    #results .card-header { background-color: #198754; } /* Green header for results */
+</style>
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <!-- Card inherits shadow from base.html style -->
+        <div class="card">
+            <div class="card-header bg-primary text-white"><h4 class="mb-0">Emotion Detection</h4></div>
+            <div class="card-body">
+                <ul class="nav nav-tabs" id="emotionTabs" role="tablist">
+                    <li class="nav-item" role="presentation"><button class="nav-link active" id="text-tab" data-bs-toggle="tab" data-bs-target="#text-pane" type="button">Text</button></li>
+                    <li class="nav-item" role="presentation"><button class="nav-link" id="emoji-tab" data-bs-toggle="tab" data-bs-target="#emoji-pane" type="button">Emoji</button></li>
+                    <li class="nav-item" role="presentation"><button class="nav-link" id="color-tab" data-bs-toggle="tab" data-bs-target="#color-pane" type="button">Color</button></li>
+                    <!--li class="nav-item" role="presentation"><button class="nav-link" id="voice-tab" data-bs-toggle="tab" data-bs-target="#voice-pane" type="button">Voice</button></li>
+                    <li class="nav-item" role="presentation"><button class="nav-link" id="face-tab" data-bs-toggle="tab" data-bs-target="#face-pane" type="button">Face</button></li>-->
+                </ul>
+                <form id="emotionForm">
+                    <div class="tab-content mt-3">
+                        <div class="tab-pane fade show active" id="text-pane"><textarea class="form-control" id="textInput" placeholder="How are you feeling today?"></textarea></div>
+                        <div class="tab-pane fade" id="emoji-pane">
+                            <div class="emoji-grid">
+                                <button type="button" class="emoji-btn" data-emotion="joy">😄</button>
+                                <button type="button" class="emoji-btn" data-emotion="sadness">😢</button>
+                                <button type="button" class="emoji-btn" data-emotion="anger">😠</button>
+                                <button type="button" class="emoji-btn" data-emotion="peace">😌</button>
+                                <button type="button" class="emoji-btn" data-emotion="love">😍</button>
+                                <button type="button" class="emoji-btn" data-emotion="wonder">😮</button>
+                                <button type="button" class="emoji-btn" data-emotion="heroism">💪</button>
+                                <button type="button" class="emoji-btn" data-emotion="fear">😨</button>
+                                <button type="button" class="emoji-btn" data-emotion="disgust">🤢</button>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="color-pane">
+                             <div class="color-grid">
+                                <button type="button" class="color-btn" style="background-color: #FFD700;" data-emotion="joy"></button>
+                                <button type="button" class="color-btn" style="background-color: #4682B4;" data-emotion="sadness"></button>
+                                <button type="button" class="color-btn" style="background-color: #DC143C;" data-emotion="anger"></button>
+                                <button type="button" class="color-btn" style="background-color: #98FB98;" data-emotion="peace"></button>
+                                <button type="button" class="color-btn" style="background-color: #FFC0CB;" data-emotion="love"></button>
+                                <button type="button" class="color-btn" style="background-color: #8A2BE2;" data-emotion="wonder"></button>
+                                <button type="button" class="color-btn" style="background-color: #FFA500;" data-emotion="heroism"></button>
+                                <button type="button" class="color-btn" style="background-color: #696969;" data-emotion="fear"></button>
+                                <button type="button" class="color-btn" style="background-color: #556B2F;" data-emotion="disgust"></button>
+                            </div>
+                        </div>
+                         <!-- Voice Input -->
+                        <div class="tab-pane fade" id="voice-pane" role="tabpanel">
+                            <div class="mb-3">
+                                <label class="form-label">Record your voice expressing an emotion:</label>
+                                <div class="d-grid gap-2 d-sm-flex justify-content-sm-start">
+                                    <button type="button" class="btn btn-outline-primary" id="startRecording">Start Recording</button>
+                                    <button type="button" class="btn btn-outline-danger" id="stopRecording" disabled>Stop Recording</button>
+                                </div>
+                                <div class="mt-3" id="audioPreview" style="display: none;">
+                                    <audio id="audioPlayer" controls></audio>
+                                    <input type="hidden" id="audioBlobInput">
+                                </div>
+                                <div id="recordingStatus" class="form-text mt-2"></div>
+                            </div>
+                        </div>
+                        <!-- Face Input -->
+                        <div class="tab-pane fade" id="face-pane" role="tabpanel">
+                            <div class="mb-3">
+                                <label for="imageInput" class="form-label">Upload a photo of your facial expression:</label>
+                                <input class="form-control" type="file" id="imageInput" accept="image/*">
+                                <div class="mt-3" id="imagePreview" style="display: none;">
+                                    <img id="previewImg" class="img-fluid" alt="Preview">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="finalEmotionInput">
+                    <button type="submit" class="btn btn-primary w-100 mt-3">Detect Emotion</button>
+                </form>
+            </div>
+        </div>
+        <!-- Card inherits shadow from base.html style -->
+        <div class="card mt-4" id="results" style="display: none;">
+            <div class="card-header bg-success text-white"><h4 class="mb-0">Generation Result</h4></div>
+            <div class="card-body">
+                <div id="error-message" class="alert alert-danger" style="display: none;"></div>
+                <div id="success-result">
+                    <!-- Result content populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('emotionForm');
+    const finalEmotionInput = document.getElementById('finalEmotionInput');
+    const textInput = document.getElementById('textInput');
+    const detectButton = form.querySelector('button[type="submit"]');
+
+    // Voice Recording elements
+    const startRecordingBtn = document.getElementById('startRecording');
+    const stopRecordingBtn = document.getElementById('stopRecording');
+    const audioPreviewDiv = document.getElementById('audioPreview');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const audioBlobInput = document.getElementById('audioBlobInput');
+    const recordingStatus = document.getElementById('recordingStatus');
+    let mediaRecorder;
+    let audioChunks = [];
+
+    // Image Upload elements
+    const imageInput = document.getElementById('imageInput');
+    const imagePreviewDiv = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+    let imageFile = null;
+
+    let currentResultData = {};
+
+    function clearSelections(selector) { document.querySelectorAll(selector).forEach(el => el.classList.remove('selected')); }
+    document.querySelectorAll('.emoji-btn, .color-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            clearSelections('.emoji-btn, .color-btn');
+            this.classList.add('selected');
+            finalEmotionInput.value = this.dataset.emotion;
+        });
+    });
+    document.querySelectorAll('#emotionTabs button[data-bs-toggle="tab"]').forEach(tab => {
+        tab.addEventListener('shown.bs.tab', () => {
+            finalEmotionInput.value = ''; textInput.value = ''; imageFile = null; audioChunks = [];
+            clearSelections('.emoji-btn, .color-btn');
+            imagePreviewDiv.style.display = 'none';
+            audioPreviewDiv.style.display = 'none';
+             document.getElementById('results').style.display = 'none'; // Hide results on tab change
+        });
+    });
+
+    // Voice Recording Logic
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        startRecordingBtn.addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                mediaRecorder.ondataavailable = event => { audioChunks.push(event.data); };
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    audioPlayer.src = audioUrl;
+                    audioPreviewDiv.style.display = 'block';
+                    finalEmotionInput.value = "audio_recorded";
+                    recordingStatus.textContent = "Recording finished. Press 'Detect Emotion'.";
+                };
+                mediaRecorder.start();
+                startRecordingBtn.disabled = true; stopRecordingBtn.disabled = false;
+                recordingStatus.textContent = "Recording...";
+            } catch (err) {
+                console.error("Mic error:", err); recordingStatus.textContent = "Mic access error.";
+            }
+        });
+        stopRecordingBtn.addEventListener('click', () => {
+            if (mediaRecorder && mediaRecorder.state !== "inactive") {
+                mediaRecorder.stop(); startRecordingBtn.disabled = false; stopRecordingBtn.disabled = true;
+            }
+        });
+    } else {
+        startRecordingBtn.disabled = true; recordingStatus.textContent = "Audio recording not supported.";
+    }
+
+    // Image Preview Logic
+    imageInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            imageFile = file;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result; imagePreviewDiv.style.display = 'block';
+                finalEmotionInput.value = "image_uploaded";
+            }
+            reader.readAsDataURL(file);
+        } else {
+            imageFile = null; imagePreviewDiv.style.display = 'none'; finalEmotionInput.value = '';
+        }
+    });
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        let emotionToSend = textInput.value.trim();
+        const activeTabPane = document.querySelector('.tab-pane.fade.show.active');
+
+        if (activeTabPane.id === 'emoji-pane' || activeTabPane.id === 'color-pane') {
+            emotionToSend = finalEmotionInput.value;
+        } else if (activeTabPane.id === 'voice-pane') {
+            if (audioChunks.length === 0) { alert('Please record voice.'); return; }
+            emotionToSend = "audio_recorded";
+        } else if (activeTabPane.id === 'face-pane') {
+             if (!imageFile) { alert('Please upload image.'); return; }
+             emotionToSend = "image_uploaded";
+        }
+
+        if (!emotionToSend) { alert('Please provide emotion input.'); return; }
+
+        const resultsDiv = document.getElementById('results');
+        const errorDiv = document.getElementById('error-message');
+        const successDiv = document.getElementById('success-result');
+
+        resultsDiv.style.display = 'block'; errorDiv.style.display = 'none'; successDiv.innerHTML = '';
+        detectButton.disabled = true; detectButton.textContent = 'Detecting...';
+
+        let bodyContent;
+        let headers = { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ form.csrf_token._value() }}' };
+        bodyContent = JSON.stringify({ emotion_input: emotionToSend });
+
+        fetch("{{ url_for('main.generate_chords') }}", { method: 'POST', headers: headers, body: bodyContent })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                errorDiv.textContent = data.error; errorDiv.style.display = 'block';
+            } else {
+                currentResultData = data;
+                successDiv.style.display = 'block';
+                successDiv.innerHTML = `
+                    <p><strong>Detected Emotion:</strong> <span class="badge bg-info">${data.detected_emotion}</span></p><hr>
+                    <h5><strong>Mapped Raga:</strong> <span>${data.raga}</span></h5>
+                    <p><strong>Western Notes:</strong></p>
+                    <div class="d-flex flex-wrap gap-2 mb-3">${data.western_notes.map(n => `<span class="badge bg-secondary">${n}</span>`).join('')}</div><hr>
+                    <h6>Suggested Chord Progression:</h6>
+                    <div class="d-flex justify-content-around my-3 text-center gap-2">${data.progression.map(c => `<div class="card bg-light p-2 flex-grow-1">${c}</div>`).join('')}</div><hr>
+                    <h6>All Possible Chords:</h6>
+                    <div class="d-flex flex-wrap gap-2">${data.all_chords.map(c => `<span class="badge bg-dark">${c}</span>`).join('')}</div>
+                    <div class="text-center mt-4">
+                        <button id="goToGenerateBtn" class="btn btn-success">Generate Music for ${data.raga}</button>
+                    </div>
+                `;
+                document.getElementById('goToGenerateBtn').addEventListener('click', redirectToMusicGeneration);
+            }
+        })
+        .catch(err => {
+            console.error("Fetch Error:", err);
+            errorDiv.textContent = 'Network error. Check console.'; errorDiv.style.display = 'block';
+        })
+        .finally(() => {
+            detectButton.disabled = false; detectButton.textContent = 'Detect Emotion';
+        });
+    });
+
+    function redirectToMusicGeneration() {
+        if (currentResultData && currentResultData.raga) {
+            const generateUrl = `{{ url_for('music.generate') }}?raga=${encodeURIComponent(currentResultData.raga)}`;
+            window.location.href = generateUrl;
+        } else {
+            alert("No raga detected.");
+        }
+    }
+});
+</script>
+{% endblock %}

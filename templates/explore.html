@@ -1,0 +1,481 @@
+{% extends "base.html" %}
+
+{% block title %}Explore Ragas - EmotiRaga{% endblock %}
+
+{% block content %}
+<style>
+    main.container { background-color: #f8f9fa; padding: 2rem; }
+    .raga-card {
+        border: none;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        margin-bottom: 1.5rem;
+    }
+    .raga-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+    }
+    .card-header {
+        background-color: #e9ecef;
+        border-bottom: 1px solid #dee2e6;
+        font-weight: bold;
+    }
+    /* Increased font size for notes */
+    .note-badge {
+        font-size: 1em; /* Increased size */
+        padding: 0.5em 0.7em; /* Adjusted padding */
+        margin-right: 0.4rem;
+        margin-bottom: 0.4rem;
+        display: inline-block;
+        min-width: 35px; /* Slightly wider */
+        text-align: center;
+    }
+    /* Increased font size for scale labels */
+    .scale-label {
+        font-weight: 500;
+        color: #6c757d;
+        margin-bottom: 0.3rem;
+        font-size: 1.1em; /* Increased size */
+    }
+    #ragaSearch {
+        margin-bottom: 2rem;
+        border-radius: 0.5rem;
+    }
+</style>
+
+<div class="container mt-4">
+    <!-- Added Heading -->
+    <h1 class="mb-4">Explore Ragas</h1>
+
+    <!-- Search Bar -->
+    <input type="text" id="ragaSearch" class="form-control form-control-lg" placeholder="Search by Raga name, emotion, or rasa...">
+
+    <div class="row" id="ragaList">
+
+        <!-- Raga: Madhyamavathi -->
+        <div class="col-lg-6 raga-item" data-search-terms="madhyamavathi peace shanta calm relaxed serene content">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Madhyamavathi</span>
+                    <span class="badge bg-primary rounded-pill">Shanta (peace)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">D</span><span class="badge bg-info text-dark note-badge">F</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Sama -->
+        <div class="col-lg-6 raga-item" data-search-terms="sama serenity shanta">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Sama</span>
+                    <span class="badge bg-primary rounded-pill">Shanta (serenity)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R1</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">R1</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">C#</span><span class="badge bg-info text-dark note-badge">F</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Surati -->
+        <div class="col-lg-6 raga-item" data-search-terms="surati tranquility shanta">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Surati</span>
+                    <span class="badge bg-primary rounded-pill">Shanta (tranquility)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">D</span><span class="badge bg-info text-dark note-badge">F</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">B</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">D</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Kapi -->
+        <div class="col-lg-6 raga-item" data-search-terms="kapi love shringara affection romance tenderness passion">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Kapi</span>
+                    <span class="badge bg-primary rounded-pill">Shringara (love)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G2</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">D</span><span class="badge bg-info text-dark note-badge">E♭</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A♭</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+        
+         <!-- Raga: Kamas -->
+        <div class="col-lg-6 raga-item" data-search-terms="kamas romance shringara affection love tenderness passion">
+             <div class="card raga-card">
+                 <div class="card-header d-flex justify-content-between align-items-center">
+                     <span>Kamas</span>
+                     <span class="badge bg-primary rounded-pill">Shringara (romance)</span>
+                 </div>
+                 <div class="card-body">
+                     <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                     <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                     <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">F</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">B♭</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                 </div>
+             </div>
+         </div>
+
+        <!-- Raga: Brindavani -->
+        <div class="col-lg-6 raga-item" data-search-terms="brindavani affection shringara love romance tenderness passion">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Brindavani</span>
+                    <span class="badge bg-primary rounded-pill">Shringara (affection)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Behag -->
+        <div class="col-lg-6 raga-item" data-search-terms="behag desire shringara affection love romance tenderness passion">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Behag</span>
+                    <span class="badge bg-primary rounded-pill">Shringara (desire)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">F</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">B</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Yaman Kalyani -->
+        <div class="col-lg-6 raga-item" data-search-terms="yaman kalyani devotion shringara affection love romance tenderness passion">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Yaman Kalyani</span>
+                    <span class="badge bg-primary rounded-pill">Shringara (devotion)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">M2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M2</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">D</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">F#</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">B</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Kuntalavarali -->
+        <div class="col-lg-6 raga-item" data-search-terms="kuntalavarali joy hasya happy cheerful fun smile delight">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Kuntalavarali</span>
+                    <span class="badge bg-primary rounded-pill">Hasya (joy)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">B</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Kadanakuthuhalam -->
+        <div class="col-lg-6 raga-item" data-search-terms="kadanakuthuhalam happiness hasya joy cheerful fun smile delight">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Kadanakuthuhalam</span>
+                    <span class="badge bg-primary rounded-pill">Hasya (happiness)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">D</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">B</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Janaranjani -->
+        <div class="col-lg-6 raga-item" data-search-terms="janaranjani laughter hasya joy happy cheerful fun smile delight">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Janaranjani</span>
+                    <span class="badge bg-primary rounded-pill">Hasya (laughter)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">D</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">F</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">B</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Athana -->
+        <div class="col-lg-6 raga-item" data-search-terms="athana anger raudra rage fury irritation annoyance aggression">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Athana</span>
+                    <span class="badge bg-primary rounded-pill">Raudra (anger)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R3</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">D3</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R3</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">F#</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">B</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Panthuvarali -->
+        <div class="col-lg-6 raga-item" data-search-terms="panthuvarali rage raudra anger fury irritation annoyance aggression">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Panthuvarali</span>
+                    <span class="badge bg-primary rounded-pill">Raudra (rage)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">M2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">D1</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">D1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M2</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R1</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">C#</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">F#</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">G#</span><span class="badge bg-info text-dark note-badge">B</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Chalanata -->
+        <div class="col-lg-6 raga-item" data-search-terms="chalanata fury raudra anger rage irritation annoyance aggression">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Chalanata</span>
+                    <span class="badge bg-primary rounded-pill">Raudra (fury)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R3</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">D3</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">D3</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R3</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">F#</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">B</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Arabhi -->
+        <div class="col-lg-6 raga-item" data-search-terms="arabhi valour veera courage bravery determination confidence heroism">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Arabhi</span>
+                    <span class="badge bg-primary rounded-pill">Veera (valour)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">D</span><span class="badge bg-info text-dark note-badge">F</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">B</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Hamsanandi -->
+        <div class="col-lg-6 raga-item" data-search-terms="hamsanandi courage veera bravery valour determination confidence heroism">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Hamsanandi</span>
+                    <span class="badge bg-primary rounded-pill">Veera (courage)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">G2</span><span class="badge bg-light text-dark note-badge">M2</span><span class="badge bg-light text-dark note-badge">D1</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">D1</span><span class="badge bg-light text-dark note-badge">M2</span><span class="badge bg-light text-dark note-badge">G2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">E♭</span><span class="badge bg-info text-dark note-badge">F#</span><span class="badge bg-info text-dark note-badge">G#</span><span class="badge bg-info text-dark note-badge">B</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Nata -->
+        <div class="col-lg-6 raga-item" data-search-terms="nata heroism veera courage bravery valour determination confidence">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Nata</span>
+                    <span class="badge bg-primary rounded-pill">Veera (heroism)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R3</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">D3</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">D3</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">R3</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">F#</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">B</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Sahana -->
+        <div class="col-lg-6 raga-item" data-search-terms="sahana sadness karuna grief sorrow hurt pain loss compassion">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Sahana</span>
+                    <span class="badge bg-primary rounded-pill">Karuna (sadness)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">D</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">F</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">B♭</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Mukhari -->
+        <div class="col-lg-6 raga-item" data-search-terms="mukhari grief karuna sadness sorrow hurt pain loss compassion">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Mukhari</span>
+                    <span class="badge bg-primary rounded-pill">Karuna (grief)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">D1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G2</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">D</span><span class="badge bg-info text-dark note-badge">E♭</span><span class="badge bg-info text-dark note-badge">F</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A♭</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Punnagavarali -->
+        <div class="col-lg-6 raga-item" data-search-terms="punnagavarali compassion karuna sadness grief sorrow hurt pain loss">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Punnagavarali</span>
+                    <span class="badge bg-primary rounded-pill">Karuna (compassion)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R1</span><span class="badge bg-light text-dark note-badge">G2</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">D1</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">D1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G2</span><span class="badge bg-light text-dark note-badge">R1</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">C#</span><span class="badge bg-info text-dark note-badge">E♭</span><span class="badge bg-info text-dark note-badge">F</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">G#</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Revathi -->
+        <div class="col-lg-6 raga-item" data-search-terms="revathi fear bhaya anxiety worry scared panic nervous">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Revathi</span>
+                    <span class="badge bg-primary rounded-pill">Bhaya (fear)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R1</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">R1</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">C#</span><span class="badge bg-info text-dark note-badge">F</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Dwijavanthi -->
+        <div class="col-lg-6 raga-item" data-search-terms="dwijavanthi anxiety bhaya fear worry scared panic nervous">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Dwijavanthi</span>
+                    <span class="badge bg-primary rounded-pill">Bhaya (anxiety)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">G2</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N2</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G2</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">D</span><span class="badge bg-info text-dark note-badge">E♭</span><span class="badge bg-info text-dark note-badge">F</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Mayamalavagowla -->
+        <div class="col-lg-6 raga-item" data-search-terms="mayamalavagowla disgust bibhatsa hatred aversion repulsion nausea loathing">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Mayamalavagowla</span>
+                    <span class="badge bg-primary rounded-pill">Bibhatsa (disgust)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">D1</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">D1</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R1</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">C#</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">F</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">G#</span><span class="badge bg-info text-dark note-badge">B</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Bilahari -->
+        <div class="col-lg-6 raga-item" data-search-terms="bilahari wonder adbhuta awe surprise admiration curiosity amazement">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Bilahari</span>
+                    <span class="badge bg-primary rounded-pill">Adbhuta (wonder)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">D</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Vasantha -->
+        <div class="col-lg-6 raga-item" data-search-terms="vasantha awe adbhuta wonder surprise admiration curiosity amazement">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Vasantha</span>
+                    <span class="badge bg-primary rounded-pill">Adbhuta (awe)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">N3</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">M1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R1</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">F</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">B</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raga: Malayamarutham -->
+        <div class="col-lg-6 raga-item" data-search-terms="malayamarutham amazement adbhuta wonder awe surprise admiration curiosity">
+            <div class="card raga-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Malayamarutham</span>
+                    <span class="badge bg-primary rounded-pill">Adbhuta (amazement)</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3"><p class="scale-label">Arohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">R1</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div class="mb-3"><p class="scale-label">Avarohanam:</p><span class="badge bg-light text-dark note-badge">S</span><span class="badge bg-light text-dark note-badge">D2</span><span class="badge bg-light text-dark note-badge">P</span><span class="badge bg-light text-dark note-badge">G3</span><span class="badge bg-light text-dark note-badge">R1</span><span class="badge bg-light text-dark note-badge">S</span></div>
+                    <div><p class="scale-label">Western Notes:</p><span class="badge bg-info text-dark note-badge">C</span><span class="badge bg-info text-dark note-badge">C#</span><span class="badge bg-info text-dark note-badge">E</span><span class="badge bg-info text-dark note-badge">G</span><span class="badge bg-info text-dark note-badge">A</span><span class="badge bg-info text-dark note-badge">C</span></div>
+                </div>
+            </div>
+        </div>
+
+
+    </div> <!-- End row -->
+     <div id="noResults" class="alert alert-warning mt-4" style="display: none;">
+        No ragas found matching your search.
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('ragaSearch');
+    const ragaList = document.getElementById('ragaList');
+    const ragaItems = ragaList.querySelectorAll('.raga-item');
+    const noResults = document.getElementById('noResults');
+
+    searchInput.addEventListener('input', function() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        let found = false;
+
+        ragaItems.forEach(item => {
+            const searchTerms = item.getAttribute('data-search-terms') || ''; // Add default empty string
+            if (searchTerms.includes(searchTerm)) {
+                item.style.display = ''; // Show item
+                found = true;
+            } else {
+                item.style.display = 'none'; // Hide item
+            }
+        });
+
+        // Show/hide the "no results" message
+        noResults.style.display = found ? 'none' : 'block';
+    });
+});
+</script>
+{% endblock %}

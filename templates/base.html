@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} - EmotiRaga</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Add MIDI.js -->
+    <script src="https://cdn.jsdelivr.net/npm/midi.js"></script>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+        main {
+            flex: 1;
+            padding-top: 70px; /* Increased padding for fixed navbar */
+        }
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .offcanvas-header {
+            border-bottom: 1px solid #dee2e6;
+        }
+        .offcanvas-body .nav-link {
+            font-size: 1.1rem;
+            color: #495057;
+            padding: 0.75rem 1rem;
+            border-radius: 0.25rem;
+        }
+        .offcanvas-body .nav-link:hover, .offcanvas-body .nav-link.active {
+            background-color: #e9ecef;
+            color: #0d6efd;
+        }
+        .footer {
+            background-color: #e9ecef;
+            border-top: 1px solid #dee2e6;
+            padding: 1.5rem 0;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Consistent shadow */
+            border-radius: 0.5rem; /* Consistent radius */
+            margin-bottom: 1.5rem; /* Consistent spacing */
+        }
+         .card-header {
+             border-radius: 0.5rem 0.5rem 0 0 !important;
+        }
+        main.container {
+            padding-bottom: 2rem; /* Add bottom padding to main content */
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Navbar with Hamburger Menu -->
+    <nav class="navbar navbar-dark bg-primary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('main.home') }}">EmotiRaga</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'main.home' %}active{% endif %}" href="{{ url_for('main.home') }}">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'main.detect_emotion_page' %}active{% endif %}" href="{{ url_for('main.detect_emotion_page') }}">Detect Emotion</a>
+                        </li>
+                        <li class="nav-item">
+                             <a class="nav-link {% if request.endpoint == 'main.explore_ragas' %}active{% endif %}" href="{{ url_for('main.explore_ragas') }}">Explore Ragas</a>
+                        </li>
+                         <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'music.generate' %}active{% endif %}" href="{{ url_for('music.generate') }}">Generate Music</a>
+                        </li>
+                        <li class="nav-item">
+                             <a class="nav-link {% if request.endpoint == 'music.list_compositions' %}active{% endif %}" href="{{ url_for('music.list_compositions') }}">My Compositions</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'main.about' %}active{% endif %}" href="{{ url_for('main.about') }}">About</a>
+                        </li>
+                         <hr>
+                        {% if 'user_id' in session %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('auth.logout') }}">Logout</a>
+                        </li>
+                        {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'auth.login' %}active{% endif %}" href="{{ url_for('auth.login') }}">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'auth.register' %}active{% endif %}" href="{{ url_for('auth.register') }}">Register</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-4 mb-5">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show mt-3" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer mt-auto py-3">
+        <div class="container text-center">
+            <span class="text-muted">EmotiRaga &copy; 2025</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/midi.js@0.3.1/build/MIDI.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

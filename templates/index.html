@@ -1,0 +1,68 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4 mt-3">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">EmotiRaga</a>
+    <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+                <span class="navbar-text me-3">Welcome, {{ user.username }}</span>
+            </li>
+            <li class="nav-item">
+                <a class="btn btn-outline-secondary" href="{{ url_for('auth.logout') }}">Logout</a>
+            </li>
+        </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Generate Music from Emotion</h5>
+            <form method="POST" action="{{ url_for('index') }}">
+                {{ form.hidden_tag() }}
+                <div class="mb-3">
+                    {{ form.emotion_input.label(class="form-label") }}
+                    {{ form.emotion_input(class="form-control", placeholder="e.g., I am feeling happy") }}
+                </div>
+                {{ form.submit(class="btn btn-primary") }}
+            </form>
+            {% if error %}
+                <div class="alert alert-danger mt-3">{{ error }}</div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if results %}
+    <div class="card mt-4">
+        <div class="card-header">
+            Generated Results
+        </div>
+        <div class="card-body">
+            <p><strong>Detected Emotion:</strong> <span class="badge bg-info">{{ results.emotion }}</span></p>
+            <p><strong>Mapped Raga:</strong> <span class="badge bg-success">{{ results.raga }}</span></p>
+            <p><strong>Western Notes:</strong> {{ results.notes | join(', ') }}</p>
+            <hr>
+            <h6>Suggested Chord Progression</h6>
+            <div class="d-flex flex-wrap gap-2">
+                {% for chord in results.progression %}
+                <div class="p-2 bg-light border rounded">{{ chord }}</div>
+                {% endfor %}
+            </div>
+            <hr>
+            <h6>All Possible Chords</h6>
+            <div class="d-flex flex-wrap gap-2">
+                {% for chord in results.all_chords %}
+                <div class="p-2 bg-light border rounded small">{{ chord }}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}About - EmotiRaga{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">About EmotiRaga</h1>
+
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Card inherits shadow from base.html style -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">Project Overview</h5>
+                </div>
+                <div class="card-body">
+                    <p>EmotiRaga is an innovative application that bridges the gap between human emotions and the rich tradition of Carnatic music. Unlike Western music theory that often maps emotions to major/minor chord progressions, EmotiRaga uses the ancient Indian system of ragas, which are melodic frameworks with specific emotional qualities.</p>
+                    <p>The application allows users to express their emotions through various inputs (text, emoji, or colors) and generates unique Carnatic-style musical compositions based on ragas that match those emotions.</p>
+                </div>
+            </div>
+
+            <!-- Card inherits shadow from base.html style -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">How It Works</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h6>1. Emotion Detection</h6>
+                            <p>Users express emotions via text, emojis, or colors. NLP techniques interpret the input to identify a core emotion.</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6>2. Raga Mapping</h6>
+                            <p>The detected emotion is mapped to appropriate Carnatic ragas from our database based on traditional associations.</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <h6>3. Music Generation</h6>
+                            <p>The system generates a unique musical composition based on the raga, allowing customization of instrument, duration, and tempo.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>4. Playback & Storage</h6>
+                            <p>Generated compositions can be played in the browser and downloaded. Users build a personal library.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+             <!-- Card inherits shadow from base.html style -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Carnatic Music</h5>
+                </div>
+                <div class="card-body">
+                    <p>Originating in South India, Carnatic music uses ragas - melodic frameworks defining notes, patterns, and emotional qualities.</p>
+                </div>
+            </div>
+
+             <!-- Card inherits shadow from base.html style -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Technology Stack</h5>
+                </div>
+                <div class="card-body p-0"> <!-- Remove padding for flush list -->
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">Flask<span class="badge bg-primary rounded-pill">Backend</span></li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">MongoDB<span class="badge bg-primary rounded-pill">Database</span></li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">Bootstrap<span class="badge bg-primary rounded-pill">Frontend</span></li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">NLTK & VADER<span class="badge bg-primary rounded-pill">NLP</span></li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">Music21<span class="badge bg-primary rounded-pill">Audio</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

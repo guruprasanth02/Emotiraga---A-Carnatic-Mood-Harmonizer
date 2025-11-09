@@ -1,0 +1,10 @@
+Flask
+flask-pymongo
+flask-bcrypt
+Flask-JWT-Extended
+flask-cors
+Flask-Login
+Flask-WTF
+vaderSentiment
+nltk
+pydub

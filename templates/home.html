@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<style>
+    .hero-gradient { background: linear-gradient(135deg, #6e45e2 0%, #88d3ce 100%); color: white; }
+    .feature-card { border: none; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,.1); }
+    .cta-section { background-color: #f8f9fa; padding: 4rem 0; text-align: center; }
+</style>
+
+<!-- Hero Section -->
+<div class="p-5 mb-4 hero-gradient rounded-3 text-center shadow-sm">
+    <div class="container-fluid py-5">
+        <h1 class="display-4 fw-bold">Welcome to EmotiRaga</h1>
+        <p class="fs-4 mt-3">A Carnatic Emotion-Based Chord Recognition & Generation System</p>
+        <p class="lead">Express your emotions and discover the beautiful world of Carnatic ragas.</p>
+        <a href="{{ url_for('main.detect_emotion_page') }}" class="btn btn-light btn-lg mt-3">Get Started</a>
+    </div>
+</div>
+
+<!-- Feature Cards -->
+<div class="row text-center mb-5">
+    <div class="col-lg-4 d-flex align-items-stretch">
+        <div class="card feature-card h-100 w-100">
+            <div class="card-body d-flex flex-column">
+                <h2 class="fs-1">😊</h2>
+                <h5 class="card-title">Emotion Detection</h5>
+                <p class="card-text">Express your emotions through text, emoji, or colors.</p>
+                <a href="{{ url_for('main.detect_emotion_page') }}" class="btn btn-primary mt-auto">Detect Emotion</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 d-flex align-items-stretch">
+        <div class="card feature-card h-100 w-100">
+            <div class="card-body d-flex flex-column">
+                <h2 class="fs-1">🎵</h2>
+                <h5 class="card-title">Raga Exploration</h5>
+                <p class="card-text">Discover the rich world of Carnatic ragas and their emotional connections.</p>
+                <a href="{{ url_for('main.explore_ragas') }}" class="btn btn-primary mt-auto">Explore Ragas</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 d-flex align-items-stretch">
+        <div class="card feature-card h-100 w-100">
+            <div class="card-body d-flex flex-column">
+                <h2 class="fs-1">🎼</h2>
+                <h5 class="card-title">Music Generation</h5>
+                <p class="card-text">Generate beautiful Carnatic-style harmonic progressions based on your emotions.</p>
+                <a href="{{ url_for('music.generate') }}" class="btn btn-primary mt-auto">Generate Music</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<section class="cta-section rounded-3 shadow-sm">
+    <div class="container">
+        <h2 class="mb-4">Ready to Experience Emotional Music?</h2>
+        <p class="lead mb-4">Start your journey into the world of Carnatic ragas and emotional expression.</p>
+        <a class="btn btn-primary btn-lg px-4" href="{{ url_for('main.detect_emotion_page') }}">Begin Now</a>
+    </div>
+</section>
+{% endblock %}

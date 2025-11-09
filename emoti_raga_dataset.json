@@ -1,0 +1,133 @@
+[
+  {
+    "emotion": "anger",
+    "aliases": ["anger", "furious", "rage", "mad", "fight", "hate", "explode", "yell", "annoyed", "offended", "aggressive", "revenge", "shout", "storm", "vengeful", "wrath", "grumble", "burning", "bitter", "violence", "clash"],
+    "rasa": "Raudra",
+    "raga": {
+      "name": "Chalanata",
+      "arohanam": ["S", "R3", "G3", "M1", "P", "D3", "N3", "S"],
+      "avarohanam": ["S", "N3", "D3", "P", "M1", "G3", "R3", "S"],
+      "western_notes": ["C", "E", "E", "F", "G", "B", "B", "C′"]
+    }
+  },
+  {
+    "emotion": "romantic love",
+    "aliases": ["love", "romantic", "sweet", "flirty", "cute", "passion", "tender", "sensual", "date", "heart", "kiss", "desire", "intimacy", "affection", "charm", "longing", "adoration", "couple", "hug", "blush", "infatuation"],
+    "rasa": "Shringara",
+    "raga": {
+      "name": "Kharaharapriya",
+      "arohanam": ["S", "R2", "G2", "M1", "P", "D2", "N2", "Ṡ"],
+      "avarohanam": ["Ṡ", "N2", "D2", "P", "M1", "G2", "R2", "S"],
+      "western_notes": ["C", "D", "E♭", "F", "G", "A", "B♭", "C′"]
+    }
+  },
+  {
+    "emotion": "joy",
+    "aliases": ["happy", "laugh", "joy", "funny", "joke", "humor", "smile", "giggle", "lol", "cheerful", "amused", "comedy", "hilarious", "playful", "meme", "entertainment", "silly", "grin", "witty", "sarcasm", "light-hearted"],
+    "rasa": "Hasya",
+    "raga": {
+      "name": "Kadanakuthoohalam",
+      "arohanam": ["S", "R2", "M1", "D2", "N3", "G3", "P", "S'"],
+      "avarohanam": ["S'", "N3", "D2", "P", "M1", "G3", "R2", "S"],
+      "western_notes": ["C", "D", "F", "A", "B", "E", "G", "C′"]
+    }
+  },
+  {
+    "emotion": "wonder",
+    "aliases": ["wonder", "awe", "amazing", "curious", "wow", "magic", "surprise", "unexpected", "fantastic", "mystery", "astonished", "extraordinary", "fascinating", "sparkle", "unbelievable", "exploration", "adventure", "dreamy", "miracle", "enchanting", "intriguing"],
+    "rasa": "Adbhuta",
+    "raga": [
+      {
+        "name": "Bilahari",
+        "arohanam": ["S", "R2", "G3", "P", "D2", "Ṡ"],
+        "avarohanam": ["Ṡ", "N3", "D2", "P", "M1", "G3", "R2", "S"],
+        "western_notes": ["C", "D", "E", "G", "A", "C′"]
+      },
+      {
+        "name": "Anandabhairavi",
+        "arohanam": ["S", "G2", "R2", "G2", "M1", "P", "D2", "P", "Ṡ"],
+        "avarohanam": ["Ṡ", "N2", "D2", "P", "M1", "G2", "R2", "S"],
+        "western_notes": ["C", "D♭", "D", "D♭", "F", "G", "A", "G", "C′"]
+      }
+    ]
+  },
+  {
+    "emotion": "sadness",
+    "aliases": ["sad", "cry", "grief", "pain", "tears", "lonely", "loss", "compassion", "heartbreak", "broken", "depressed", "melancholy", "sorrow", "suffer", "despair", "sympathy", "hurt", "tragic", "mourning", "weep", "nostalgia"],
+    "rasa": "Karuna",
+    "raga": [
+      {
+        "name": "Shanmukhapriya",
+        "arohanam": ["S", "R2", "G2", "M2", "P", "D1", "N2", "Ṡ"],
+        "avarohanam": ["Ṡ", "N2", "D1", "P", "M2", "G2", "R2", "S"],
+        "western_notes": ["C", "D", "E♭", "F♯", "G", "A♭", "B♭", "C′"]
+      },
+      {
+        "name": "Punnagavarali",
+        "arohanam": ["N2", "S", "R1", "G2", "M1", "P", "D1", "N2"],
+        "avarohanam": ["N2", "D1", "P", "M1", "G2", "R1", "S", "N2"],
+        "western_notes": ["B♭", "C", "C♯", "E♭", "F", "G", "A♭", "B♭"]
+      }
+    ]
+  },
+  {
+    "emotion": "heroism",
+    "aliases": ["brave", "bold", "heroic", "victory", "confident", "proud", "strong", "daring", "fearless", "achievement", "fighter", "winner", "leader", "stand tall", "unstoppable", "motivated", "success", "independent", "warrior", "triumph"],
+    "rasa": "Veera",
+    "raga": {
+      "name": "Gambhiranata",
+      "arohanam": ["S", "G3", "M1", "P", "N3", "Ṡ"],
+      "avarohanam": ["Ṡ", "N3", "P", "M1", "G3", "S"],
+      "western_notes": ["C", "E", "F", "G", "B", "C′"]
+    }
+  },
+  {
+    "emotion": "disgust",
+    "aliases": ["disgust", "gross", "yuck", "nasty", "vomit", "repulsive", "sick", "stinky", "dirty", "cringe", "ugly", "abhorrent", "repel", "filthy", "barf", "foul", "revolting", "vile", "loath", "nausea", "offensive"],
+    "rasa": "Bibhatsa",
+    "raga": {
+      "name": "Mayamalavagowla",
+      "arohanam": ["S", "R1", "G3", "M1", "P", "D1", "N3", "S"],
+      "avarohanam": ["S", "N3", "D1", "P", "M1", "G3", "R1", "S"],
+      "western_notes": ["C", "C♯", "E", "F", "G", "A♭", "B", "C′"]
+    }
+  },
+  {
+    "emotion": "peace",
+    "aliases": ["peace", "calm", "serene", "quiet", "relaxed", "still", "meditate", "zen", "tranquil", "soothing", "chill", "slow", "deep breath", "balance", "harmony", "gentle", "mindful", "silence", "low energy", "centered", "grounded"],
+    "rasa": "Shanta",
+    "raga": [
+      {
+        "name": "Madhyamavati",
+        "arohanam": ["S", "R2", "M1", "P", "N2", "Ṡ"],
+        "avarohanam": ["Ṡ", "N2", "P", "M1", "R2", "S"],
+        "western_notes": ["C", "D", "F", "G", "B♭", "C′"]
+      },
+      {
+        "name": "Shankarabharanam",
+        "arohanam": ["S", "R2", "G3", "M1", "P", "D2", "N3", "Ṡ"],
+        "avarohanam": ["Ṡ", "N3", "D2", "P", "M1", "G3", "R2", "S"],
+        "western_notes": ["C", "D", "E", "F", "G", "A", "B", "C′"]
+      }
+    ]
+  },
+  {
+    "emotion": "fear",
+    "aliases": ["fear", "scared", "panic", "horror", "terror", "anxiety", "shocked", "afraid", "creepy", "nervous", "chilling", "dark", "dread", "goosebumps", "haunted", "eerie", "spooky", "nightmare", "phantom", "tremble", "shiver"],
+    "rasa": "Bhayanaka",
+    "raga": [
+      {
+        "name": "Sarasangi",
+        "arohanam": ["S", "R2", "G3", "M1", "P", "D1", "N3", "S"],
+        "avarohanam": ["S", "N3", "D1", "P", "M1", "G3", "R2", "S"],
+        "western_notes": ["C", "D", "E", "F", "G", "A♭", "B", "C′"]
+      },
+      {
+        "name": "Chakravakam",
+        "arohanam": ["S", "R1", "G3", "M1", "P", "D2", "N2", "S"],
+        "avarohanam": ["S", "N2", "D2", "P", "M1", "G3", "R1"],
+        "western_notes": ["C", "C♯", "E", "F", "G", "A", "B♭", "C′"]
+      }
+    ]
+  }
+]
